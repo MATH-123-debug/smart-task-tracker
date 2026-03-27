@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+.task-tracker {
+    width: min(100%, 720px);
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.app-header {
+    margin-bottom: 32px;
+}
+
+.app-header h1 {
+    margin: 0 0 12px;
+    font-size: 2.2rem;
+    color: #f8fafc;
+}
+
+.app-header p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.task-input-section,
+.task-controls,
+.task-list-section {
+    margin-bottom: 28px;
+}
+
+.task-input-section h2,
+.task-controls h2 {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+    color: #cbd5e1;
+}
+
+.task-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+input,
+select,
+button {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font: inherit;
+}
+
+input,
+select {
+    background-color: #1f2937;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+button {
+    background-color: #22c55e;
+    color: #08130d;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #16a34a;
+    transform: translateY(-1px);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-btn {
+    width: auto;
+    background-color: #1f2937;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 18px;
+}
+
+.filter-btn:hover {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+#task-list {
+    list-style: none;
+    margin: 0;
+    padding: 20px;
+    background-color: #0b1220;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+}
+
+#task-list li {
+    color: #94a3b8;
+    text-align: center;
+}
+
+@media (min-width: 640px) {
+    .task-form {
+        grid-template-columns: 2fr 1fr auto;
+        align-items: center;
+    }
+
+    #add-task-btn {
+        width: auto;
+    }
+}

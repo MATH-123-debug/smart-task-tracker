@@ -4,9 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>smart-tast-track</title>
+    <title>Smart Task Tracker</title>
 </head>
 <body>
+    <main class="app">
+        <section class="task-tracker">
+            <header class="app-header">
+                <h1>Smart Task Tracker</h1>
+                <p>Organize your tasks, track progress, and stay productive.</p>
+            </header>
+
+            <section class="task-input-section">
+                <h2>Add a New Task</h2>
+
+                <div class="task-form">
+                    <input type="text" id="task-input" placeholder="Enter a new task">
+
+                    <select id="priority-select">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <button id="add-task-btn">Add Task</button>
+                </div>
+            </section>
+
+            <section class="task-controls">
+                <h2>Your Tasks</h2>
+
+                <div class="filters">
+                    <button class="filter-btn">All</button>
+                    <button class="filter-btn">Active</button>
+                    <button class="filter-btn">Completed</button>
+                </div>
+            </section>
+
+            <section class="task-list-section">
+                <ul id="task-list">
+                    <li>No tasks added yet.</li>
+                </ul>
+            </section>
+        </section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>

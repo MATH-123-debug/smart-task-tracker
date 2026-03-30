@@ -15,12 +15,20 @@ function renderTasks() {
 
     tasks.forEach((task) => {
         const taskItem = document.createElement("li");
-        taskItem.className = "task-item";
+        taskItem.className = `task-item ${task.completed ? "completed" : ""}`;
 
         taskItem.innerHTML = `
             <div class="task-details">
-                <p class="task-text">${task.text}</p>
-                <span class="task-priority ${task.priority.toLowerCase()}">${task.priority}</span>
+                <div class="task-info">
+                    <p class="task-text">${task.text}</p>
+                    <span class="task-priority ${task.priority.toLowerCase()}">${task.priority}</span>
+                </div>
+                <div class="task-actions">
+                    <button class="complete-btn" data-id="${task.id}">
+                        ${task.completed ? "Undo" : "Complete"}
+                    </button>
+                    <button class="delete-btn" data-id="${task.id}">Delete</button>
+                </div>
             </div>
         `;
 
@@ -52,11 +60,41 @@ function addTask() {
     taskInput.focus();
 }
 
+function deleteTask(taskId) {
+    const taskIndex = tasks.findIndex((task) => task.id === taskId);
+
+    if (taskIndex !== -1) {
+        tasks.splice(taskIndex, 1);
+        renderTasks();
+    }
+}
+
+function toggleTaskCompletion(taskId) {
+    const task = tasks.find((item) => item.id === taskId);
+
+    if (task) {
+        task.completed = !task.completed;
+        renderTasks();
+    }
+}
+
 addTaskButton.addEventListener("click", addTask);
 
 taskInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         addTask();
+    }
+});
+
+taskList.addEventListener("click", (event) => {
+    if (event.target.classList.contains("complete-btn")) {
+        const taskId = Number(event.target.dataset.id);
+        toggleTaskCompletion(taskId);
+    }
+
+    if (event.target.classList.contains("delete-btn")) {
+        const taskId = Number(event.target.dataset.id);
+        deleteTask(taskId);
     }
 });
 

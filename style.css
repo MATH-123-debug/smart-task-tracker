@@ -52,9 +52,15 @@ body {
 
 .task-input-section h2,
 .task-controls h2 {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     font-size: 1.1rem;
     color: #cbd5e1;
+}
+
+#task-summary {
+    margin: 0 0 16px;
+    color: #64748b;
+    font-size: 0.95rem;
 }
 
 .task-form {
@@ -136,6 +142,10 @@ button:hover {
     text-align: center;
 }
 
+#task-list .empty-state {
+    padding: 12px 0;
+}
+
 .task-item {
     display: flex;
     align-items: center;
@@ -212,6 +222,8 @@ button:hover {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 .complete-btn {
@@ -248,5 +260,25 @@ button:hover {
 
     #add-task-btn {
         width: auto;
+    }
+}
+
+@media (max-width: 639px) {
+    .task-tracker {
+        padding: 24px 18px;
+    }
+
+    .app-header h1 {
+        font-size: 1.9rem;
+    }
+
+    .task-details {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-start;
     }
 }

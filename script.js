@@ -54,6 +54,9 @@ function renderTasks() {
             <div class="task-details">
                 <div class="task-info">
                     <p class="task-text">${task.text}</p>
+                    <span class="task-status ${task.completed ? "done" : "pending"}">
+                        ${task.completed ? "Done" : "Pending"}
+                    </span>
                     <span class="task-priority ${task.priority.toLowerCase()}">${task.priority}</span>
                 </div>
                 <div class="task-actions">

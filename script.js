@@ -2,18 +2,36 @@ const taskInput = document.getElementById("task-input");
 const prioritySelect = document.getElementById("priority-select");
 const addTaskButton = document.getElementById("add-task-btn");
 const taskList = document.getElementById("task-list");
+const filterButtons = document.querySelectorAll(".filter-btn");
 
-const tasks = [];
+const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let currentFilter = "all";
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
 
 function renderTasks() {
-    if (tasks.length === 0) {
+    const filteredTasks = tasks.filter((task) => {
+        if (currentFilter === "active") {
+            return !task.completed;
+        }
+
+        if (currentFilter === "completed") {
+            return task.completed;
+        }
+
+        return true;
+    });
+
+    if (filteredTasks.length === 0) {
         taskList.innerHTML = "<li>No tasks added yet.</li>";
         return;
     }
 
     taskList.innerHTML = "";
 
-    tasks.forEach((task) => {
+    filteredTasks.forEach((task) => {
         const taskItem = document.createElement("li");
         taskItem.className = `task-item ${task.completed ? "completed" : ""}`;
 
@@ -53,6 +71,7 @@ function addTask() {
     };
 
     tasks.push(newTask);
+    saveTasks();
     renderTasks();
 
     taskInput.value = "";
@@ -65,6 +84,7 @@ function deleteTask(taskId) {
 
     if (taskIndex !== -1) {
         tasks.splice(taskIndex, 1);
+        saveTasks();
         renderTasks();
     }
 }
@@ -74,8 +94,19 @@ function toggleTaskCompletion(taskId) {
 
     if (task) {
         task.completed = !task.completed;
+        saveTasks();
         renderTasks();
     }
+}
+
+function setFilter(selectedFilter) {
+    currentFilter = selectedFilter;
+
+    filterButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.filter === selectedFilter);
+    });
+
+    renderTasks();
 }
 
 addTaskButton.addEventListener("click", addTask);
@@ -96,6 +127,12 @@ taskList.addEventListener("click", (event) => {
         const taskId = Number(event.target.dataset.id);
         deleteTask(taskId);
     }
+});
+
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        setFilter(button.dataset.filter);
+    });
 });
 
 renderTasks();

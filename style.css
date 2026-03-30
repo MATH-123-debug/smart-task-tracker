@@ -116,6 +116,12 @@ button:hover {
     color: #f8fafc;
 }
 
+.filter-btn.active {
+    background-color: #22c55e;
+    color: #08130d;
+    border-color: #22c55e;
+}
+
 #task-list {
     list-style: none;
     margin: 0;
